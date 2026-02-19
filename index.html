@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Kart - Online Shopping for Electronics, Fashion & More</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">🛒 A-Kart</div>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#deals">Today's Deals</a>
+                <a href="#categories">Categories</a>
+                <a href="#shop">Best Sellers</a>
+                <a href="#contact">Customer Service</a>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search products...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <button class="icon-btn" id="wishlistBtn">
+                    ❤️
+                    <span class="badge" id="wishlistCount">0</span>
+                </button>
+                <button class="icon-btn" id="cartBtn">
+                    🛒
+                    <span class="badge" id="cartCount">0</span>
+                </button>
+                <button class="icon-btn">👤</button>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle">☰</button>
+        </div>
+    </nav>
+
+    <!-- Top Offers Banner -->
+    <div class="top-banner">
+        <div class="banner-content">
+            <span>🎉 Big Savings Alert! Up to 70% OFF on Electronics | Free Delivery on orders above $50</span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-slider">
+            <div class="hero-slide active">
+                <div class="hero-content">
+                    <h1>Mega Sale 2024</h1>
+                    <p>Up to 80% OFF on Fashion, Electronics & More</p>
+                    <button class="btn-primary">Shop Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals-section" id="deals">
+        <div class="container">
+            <h2 class="section-title">⚡ Today's Best Deals</h2>
+            <div class="deals-grid">
+                <div class="deal-card">
+                    <div class="deal-badge">Limited Time</div>
+                    <h3>Electronics Sale</h3>
+                    <p class="deal-discount">Up to 60% OFF</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-badge">Hot Deal</div>
+                    <h3>Fashion Fest</h3>
+                    <p class="deal-discount">Min 50% OFF</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-badge">New Arrival</div>
+                    <h3>Home Essentials</h3>
+                    <p class="deal-discount">Starting $9.99</p>
+                </div>
+                <div class="deal-card">
+                    <div class="deal-badge">Trending</div>
+                    <h3>Sports & Fitness</h3>
+                    <p class="deal-discount">Up to 40% OFF</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">Top Categories</h2>
+            <div class="category-grid">
+                <div class="category-card" data-category="electronics">
+                    <div class="category-icon">📱</div>
+                    <h3>Mobiles</h3>
+                    <p>Up to 40% OFF</p>
+                </div>
+                <div class="category-card" data-category="fashion">
+                    <div class="category-icon">👗</div>
+                    <h3>Fashion</h3>
+                    <p>Min 50% OFF</p>
+                </div>
+                <div class="category-card" data-category="electronics">
+                    <div class="category-icon">💻</div>
+                    <h3>Electronics</h3>
+                    <p>Great Savings</p>
+                </div>
+                <div class="category-card" data-category="home">
+                    <div class="category-icon">🏠</div>
+                    <h3>Home & Furniture</h3>
+                    <p>Best Deals</p>
+                </div>
+                <div class="category-card" data-category="appliances">
+                    <div class="category-icon">🔌</div>
+                    <h3>Appliances</h3>
+                    <p>Top Offers</p>
+                </div>
+                <div class="category-card" data-category="beauty">
+                    <div class="category-icon">💄</div>
+                    <h3>Beauty</h3>
+                    <p>Trending Now</p>
+                </div>
+                <div class="category-card" data-category="toys">
+                    <div class="category-icon">🧸</div>
+                    <h3>Toys & Baby</h3>
+                    <p>New Arrivals</p>
+                </div>
+                <div class="category-card" data-category="sports">
+                    <div class="category-icon">⚽</div>
+                    <h3>Sports</h3>
+                    <p>Up to 60% OFF</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="shop">
+        <div class="container">
+            <div class="products-header">
+                <h2 class="section-title">🏆 Best Sellers</h2>
+                <div class="filter-controls">
+                    <select id="sortSelect" class="sort-select">
+                        <option value="default">Sort by Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Customer Rating</option>
+                        <option value="newest">Newest First</option>
+                    </select>
+                </div>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-cart" id="closeCart">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotal">$0.00</span>
+            </div>
+            <button class="btn-primary btn-block">Checkout</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>About A-Kart</h4>
+                    <p>Your one-stop destination for online shopping. Quality products, best prices, fast delivery.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Customer Service</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Track Order</a>
+                    <a href="#">Returns & Refunds</a>
+                    <a href="#">Shipping Info</a>
+                    <a href="#">FAQs</a>
+                </div>
+                <div class="footer-col">
+                    <h4>My Account</h4>
+                    <a href="#">Sign In</a>
+                    <a href="#">My Orders</a>
+                    <a href="#">Wishlist</a>
+                    <a href="#">Gift Cards</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="YouTube">📺</a>
+                    </div>
+                    <div class="payment-methods">
+                        <p>We Accept:</p>
+                        <div class="payment-icons">💳 💰 📱</div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 A-Kart. All rights reserved. | Secure Shopping | 24/7 Support</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
